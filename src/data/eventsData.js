@@ -208,6 +208,13 @@ export const EVENT_GROUPS = [
       { date: '25 Oct 2026', name: 'DevFest Baroda 2026', chapter: 'GDG Baroda' },
     ],
   },
+  {
+    org: 'TechExpo Gujarat',
+    color: '#6366F1',
+    events: [
+      { date: '27–29 Nov 2026', name: 'TechExpo Gujarat 2026', chapter: 'TechExpo Gujarat' },
+    ],
+  },
 ];
 
 export const TOTAL_EVENTS = EVENT_GROUPS.reduce((s, g) => s + g.events.length, 0);

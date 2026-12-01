@@ -215,6 +215,15 @@ const EVENTS = [
     tags: ['GDG', 'Community', 'DevFest', 'Volunteering'], badge: null,
     url: 'https://gdg.community.dev/gdg-baroda/',
   },
+  {
+    id: '25', name: 'TechExpo Gujarat', community: 'TechExpo Gujarat',
+    communityColor: '#6366F1', logoBg: '#6366F1', logoText: 'TEG',
+    type: 'Science & Technology', role: 'Community Volunteer',
+    date: 'Nov 2026 – Present', duration: 'Present', location: 'Ahmedabad',
+    desc: 'Volunteering at TechExpo Gujarat 2026 — a premier technology and AI exposition in Ahmedabad, supporting event operations, community engagement, and tech ecosystem collaborations.',
+    tags: ['TechExpo', 'AI & Tech', 'Community', 'Volunteering'], badge: null,
+    url: 'https://www.techexpogujarat.com',
+  },
 ];
 
 const CATEGORIES = ['All', 'Science & Technology', 'Education', 'Arts & Culture', 'Environment'];

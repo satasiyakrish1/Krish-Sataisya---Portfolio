@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export default function AsciifyImage({ src, alt, className = "" }) {
+export default function AsciifyImage({ src, fallbackSrc, alt, className = "" }) {
+  const [activeSrc, setActiveSrc] = useState(src);
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -13,8 +14,16 @@ export default function AsciifyImage({ src, alt, className = "" }) {
   const offscreenCtxRef = useRef(null);
 
   useEffect(() => {
+    setActiveSrc(src);
+    setImageLoaded(false);
     const img = new Image();
     img.src = src;
+    img.onerror = () => {
+      if (fallbackSrc && img.src !== fallbackSrc) {
+        setActiveSrc(fallbackSrc);
+        img.src = fallbackSrc;
+      }
+    };
     img.onload = () => {
       imageRef.current = img;
       setImageLoaded(true);
@@ -28,7 +37,7 @@ export default function AsciifyImage({ src, alt, className = "" }) {
       offscreenCanvasRef.current = canvas;
       offscreenCtxRef.current = ctx;
     };
-  }, [src]);
+  }, [src, fallbackSrc]);
 
   useEffect(() => {
     if (!imageLoaded) return;
@@ -217,7 +226,7 @@ export default function AsciifyImage({ src, alt, className = "" }) {
         <>
           {/* Normal image hidden/layout preserved */}
           <img
-            src={src}
+            src={activeSrc}
             alt={alt}
             style={{ visibility: 'hidden', maxWidth: '100%', maxHeight: '80vh', objectFit: 'contain' }}
           />

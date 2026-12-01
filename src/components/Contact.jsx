@@ -1,9 +1,51 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './Contact.css';
+
+const TURNSTILE_SITE_KEY = process.env.REACT_APP_TURNSTILE_SITE_KEY || '0x4AAAAAAGbXjlsBnCDxR_L2';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const turnstileRef = useRef(null);
+  const widgetIdRef = useRef(null);
+
+  useEffect(() => {
+    let active = true;
+    const renderWidget = () => {
+      if (!active || !window.turnstile || !turnstileRef.current || widgetIdRef.current !== null) return;
+      widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        callback: (token) => setTurnstileToken(token),
+        'expired-callback': () => setTurnstileToken(''),
+        'error-callback': () => setTurnstileToken(''),
+      });
+    };
+
+    if (window.turnstile) {
+      renderWidget();
+    } else {
+      const existing = document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]');
+      if (existing) {
+        existing.addEventListener('load', renderWidget);
+      } else {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        script.onload = renderWidget;
+        document.head.appendChild(script);
+      }
+    }
+
+    return () => {
+      active = false;
+      if (window.turnstile && widgetIdRef.current !== null) {
+        window.turnstile.remove(widgetIdRef.current);
+        widgetIdRef.current = null;
+      }
+    };
+  }, []);
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -24,18 +66,45 @@ export default function Contact() {
       return;
     }
 
+    if (!turnstileToken) {
+      setStatus('Please complete the verification check.');
+      return;
+    }
+
     setStatus('Sending...');
 
     try {
+      const verifyRes = await fetch('/api/verify-turnstile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: turnstileToken }),
+      });
+      if (verifyRes.ok && verifyRes.headers.get('content-type')?.includes('application/json')) {
+        const verifyData = await verifyRes.json();
+        if (!verifyData.success) {
+          setStatus('Verification failed. Please try again.');
+          if (window.turnstile && widgetIdRef.current !== null) window.turnstile.reset(widgetIdRef.current);
+          setTurnstileToken('');
+          return;
+        }
+      } else if (verifyRes.status === 400) {
+        setStatus('Verification failed. Please try again.');
+        if (window.turnstile && widgetIdRef.current !== null) window.turnstile.reset(widgetIdRef.current);
+        setTurnstileToken('');
+        return;
+      }
+
       const response = await fetch('https://formspree.io/f/mqennwer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, 'cf-turnstile-response': turnstileToken }),
       });
 
       if (response.ok) {
         setStatus('Message sent successfully!');
         setForm({ name: '', email: '', message: '' });
+        setTurnstileToken('');
+        if (window.turnstile && widgetIdRef.current !== null) window.turnstile.reset(widgetIdRef.current);
         localStorage.setItem('last_message_sent', Date.now().toString());
       } else {
         setStatus('Failed to send. Please try again.');
@@ -142,6 +211,7 @@ export default function Contact() {
                   placeholder="Tell me about your project..."
                 />
               </div>
+              <div ref={turnstileRef} className="mt-4" />
               {status && <p className="text-xs font-mono mb-4 text-primary">{status}</p>}
               <button
                 onClick={handleSubmit}

@@ -282,24 +282,23 @@ export default function Gallery() {
         const data = await res.json();
         if (!active || !Array.isArray(data.files) || data.files.length === 0) return;
 
-        const r2Map = new Map(data.files.map((f) => [f.key, f]));
-        const knownKeys = new Set(GALLERY.map((item) => item.key));
+        const curatedByKey = new Map(GALLERY.map((item) => [item.key, item]));
 
-        const extraItems = data.files
-          .filter((f) => !knownKeys.has(f.key) && !knownKeys.has(f.key.split('/').pop()))
-          .map((f) => buildR2Meta(f.key, f.lastModified));
-
-        const mergedExisting = GALLERY.map((item) => {
-          const matchedKey = r2Map.has(item.key)
-            ? item.key
-            : data.files.find((f) => f.key.split('/').pop() === item.key)?.key;
-          if (matchedKey) {
-            return { ...item, src: `${R2_PUBLIC_BASE}/${encodeKey(matchedKey)}` };
+        const r2Items = data.files.map((f) => {
+          const baseName = f.key.split('/').pop();
+          const curated = curatedByKey.get(f.key) || curatedByKey.get(baseName);
+          if (curated) {
+            return {
+              ...curated,
+              key: f.key,
+              lastModified: f.lastModified || '',
+              src: `${R2_PUBLIC_BASE}/${encodeKey(f.key)}`,
+            };
           }
-          return item.fallbackSrc ? { ...item, src: item.fallbackSrc } : item;
+          return buildR2Meta(f.key, f.lastModified);
         });
 
-        setGalleryItems(sortByTimestampDesc([...extraItems, ...mergedExisting]));
+        setGalleryItems(sortByTimestampDesc(r2Items));
       } catch {
         // Keep static GALLERY with fallbackSrc when R2 list endpoint is not configured
       }
@@ -355,7 +354,7 @@ export default function Gallery() {
       clearTimeout(timer);
       observer.disconnect();
     };
-  }, [currentPage]);
+  }, [currentPage, galleryItems]);
 
   // Keyboard navigation for lightbox
   useEffect(() => {

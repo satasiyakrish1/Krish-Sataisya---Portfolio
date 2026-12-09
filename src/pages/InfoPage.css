@@ -331,6 +331,11 @@
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+.edu-card:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
 .edu-card:last-child { border-bottom: 1px solid #e5e5e5; }
 .edu-card:hover { transform: translateX(8px); }
 
@@ -779,8 +784,8 @@
 
 /* Logo square */
 .exp-card__logo {
-  width: 52px;
-  height: 52px;
+  width: 104px;
+  height: 104px;
   border: 1px solid #e5e5e5;
   background: #fafafa;
   display: flex;
@@ -796,7 +801,7 @@
 }
 
 .exp-card__logo-letter {
-  font-size: 1.3rem;
+  font-size: 2rem;
   font-weight: 900;
   color: #000;
   line-height: 1;
@@ -808,45 +813,65 @@
 .exp-card__left {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  min-width: 10rem;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 11.5rem;
   flex-shrink: 0;
+}
+
+.exp-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
 @media (min-width: 768px) {
   .exp-card__left {
-    padding: 0 2rem;
-    border-left: 1px solid #f0f0f0;
-    margin-left: 1.5rem;
+    padding-right: 2rem;
+    border-right: 1px solid #ebebeb;
+    margin-right: 1.5rem;
   }
 }
 
 .exp-card__type {
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #4452FF;
-  padding: 2px 8px;
-  border: 1px solid rgba(68,82,255,0.3);
-  border-radius: 100px;
+  background: rgba(68, 82, 255, 0.06);
+  padding: 3px 10px;
+  border: 1px solid rgba(68, 82, 255, 0.25);
+  border-radius: 0;
   width: fit-content;
 }
 
 .exp-card__period {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #171717;
+}
+
+.exp-card__loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 10px;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #737373;
 }
 
-.exp-card__loc {
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #a3a3a3;
+.exp-card__loc::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4452FF;
+  opacity: 0.7;
 }
 
 .exp-card__header {
@@ -864,8 +889,8 @@
 }
 
 .exp-card__company {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  font-weight: 800;
   color: #4452FF;
 }
 

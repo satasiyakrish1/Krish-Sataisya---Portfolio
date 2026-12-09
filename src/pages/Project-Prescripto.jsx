@@ -86,11 +86,7 @@ export default function ProjectPrescripto() {
       <div style={{ height: '1rem' }} />
 
       {/* BREADCRUMB */}
-      <div className="pc-breadcrumb-bar">
-        <a href="/projects">Work</a>
-        <span className="pc-breadcrumb-sep">/</span>
-        <span>Prescripto</span>
-      </div>
+
 
       {/* ══ HERO ══ */}
       <section className="pc-hero">

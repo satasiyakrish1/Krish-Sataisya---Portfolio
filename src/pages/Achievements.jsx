@@ -1,7 +1,18 @@
 import React from 'react';
+import PageHero from '../components/PageHero';
 import './InfoPage.css';
 
 const ACHIEVEMENTS = [
+  {
+    title: 'Best Design Volunteer',
+    event: 'GDG Gandhinagar Community Awards',
+    organizer: 'Google Developer Groups (GDG) Gandhinagar',
+    date: '2026',
+    prize: 'Best Design Volunteer',
+    description: 'Recognized as Best Design Volunteer at GDG Gandhinagar for leading visual identity, event branding, and creative design contributions across community events and developer meetups.',
+    tags: ['GDG Gandhinagar', 'Design', 'Volunteering', 'Branding'],
+    color: '#FBBC04',
+  },
   {
     title: 'Fourth Next Best Poster Award',
     event: "GTU's National Level Poster Competition & Hackathon on AI-Powered Research & Innovation",
@@ -127,6 +138,9 @@ const CERTIFICATIONS = [
   { name: 'AWS S3 Basics', issuer: 'Coursera', date: 'Mar 2025', link: 'https://coursera.org/share/0a5fac80c357506fd1dcdbbd972ea194' },
   { name: 'Developing a Google SRE Culture', issuer: 'Coursera', date: 'Dec 2023', link: 'https://coursera.org/share/e24df34e40a618d0fe775d9cb445d166' },
   { name: 'Build a Full Website using WordPress', issuer: 'Coursera', date: 'Jun 2024', link: 'https://coursera.org/share/218bfc9fc700f821de3c215d2664f10e' },
+  { name: 'LottieFiles for Figma Expert Certification', issuer: 'LottieFiles', date: '2025' },
+  { name: 'LottieFiles for Adobe After Effects Expert Certification', issuer: 'LottieFiles', date: '2025' },
+  { name: 'LottieFiles for Adobe Premiere Pro Expert Certification', issuer: 'LottieFiles', date: '2025' },
 ];
 
 const ISSUER_META = {
@@ -144,6 +158,7 @@ const ISSUER_META = {
   'Forage': { color: '#00B186', bg: '#edfaf5', icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Eo_circle_green_checkmark.svg/120px-Eo_circle_green_checkmark.svg.png' },
   'LearnRush LMS': { color: '#FF6B35', bg: '#fff4f0', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
   'Coursera': { color: '#0056D2', bg: '#f0f4ff', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/coursera.svg' },
+  'LottieFiles': { color: '#00DDB3', bg: '#ecfdf9', icon: 'https://cdn.simpleicons.org/lottiefiles/00DDB3' },
 };
 
 export default function AchievementsPage() {
@@ -156,45 +171,15 @@ export default function AchievementsPage() {
   return (
     <div className="ip-root">
       <div className="ip-bg-accent" />
+      <PageHero
+        eyebrow="Awards & Certifications"
+        title="Achievements"
+        description="A track record of competitive wins, industry-recognized certifications, and continuous learning across cloud, security, and AI domains."
+        image="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2400&auto=format&fit=crop"
+        alt="Achievements"
+      />
 
-      <div className="container ip-wrap">
-        {/* Hero */}
-        <header className="ip-hero">
-          <div className="ip-hero__top">
-            <div className="ip-hero__badge">
-              <span className="ip-hero__badge-dot" />
-              Achievements & Certifications
-            </div>
-            <span className="ip-hero__date">2024 – 2025</span>
-          </div>
-
-          <div className="ip-hero__body">
-            <h1 className="ip-hero__title">
-              <span className="ip-hero__line ip-hero__line--1">Win.</span>
-              <span className="ip-hero__line ip-hero__line--2">Earn.</span>
-              <span className="ip-hero__line ip-hero__line--3">Prove.</span>
-            </h1>
-            <div className="ip-hero__meta">
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Awards</span>
-                <span className="ip-hero__meta-value">{ACHIEVEMENTS.length} Competitions Won</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Certificates</span>
-                <span className="ip-hero__meta-value">{CERTIFICATIONS.length} Credentials Earned</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Issuers</span>
-                <span className="ip-hero__meta-value">Google · Oracle · Microsoft · AWS · MongoDB · Udemy</span>
-              </div>
-            </div>
-          </div>
-
-          <p className="ip-hero__sub">
-            A track record of competitive wins, industry-recognized certifications, and continuous learning across cloud, security, and AI domains.
-          </p>
-        </header>
-
+      <div className="container ip-wrap" style={{ paddingTop: 0 }}>
         {/* Achievements */}
         <section className="ip-section">
           <div className="ip-section__label font-mono">Awards & Competitions</div>

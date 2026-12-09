@@ -4,6 +4,7 @@ export const EVENT_GROUPS = [
     color: '#4285F4',
     events: [
       { date: '01 Nov 2026', name: 'DevFest Gandhinagar 26', chapter: 'GDG Gandhinagar + GDG Cloud Gandhinagar' },
+      { date: '10 Oct 2026', name: 'Metro Hack', chapter: 'GDG Gandhinagar + GDG Cloud Gandhinagar' },
       { date: '26 Sep 2026', name: 'Code With Kids', chapter: 'GDG Gandhinagar + GDG Cloud Gandhinagar' },
       { date: '01 Aug 2026', name: 'Antigravity Final Series', chapter: 'GDG Cloud Gandhinagar + GDG Gandhinagar' },
       { date: '26 Jul 2026', name: 'Build With Antigravity – Final Edition', chapter: 'GDG Gandhinagar + GDG Cloud Gandhinagar' },

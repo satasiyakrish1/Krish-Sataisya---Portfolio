@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PageHero from '../components/PageHero';
 import './InfoPage.css';
 import './ContributionsList.css';
 
@@ -625,49 +626,15 @@ export default function Freelancing() {
     <div className="ip-root">
       <style>{MARQUEE_STYLES}</style>
       <div className="ip-bg-accent" />
+      <PageHero
+        eyebrow="Freelance Services"
+        title="Freelancing"
+        description="Premium freelance development and design services on Fiverr and Upwork — from idea to production. Trusted by clients worldwide with a 5-star rating and Top Rated status."
+        image="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2400&auto=format&fit=crop"
+        alt="Freelancing"
+      />
 
-      <div className="container ip-wrap">
-        {/* Hero */}
-        <header className="ip-hero">
-          <div className="ip-hero__top">
-            <div className="ip-hero__badge">
-              <span className="ip-hero__badge-dot" />
-              Freelance Services
-            </div>
-            <span className="ip-hero__date">Available Now</span>
-          </div>
-
-          <div className="ip-hero__body">
-            <h1 className="ip-hero__title">
-              <span className="ip-hero__line ip-hero__line--1">Hire.</span>
-              <span className="ip-hero__line ip-hero__line--2">Build.</span>
-              <span className="ip-hero__line ip-hero__line--3">Launch.</span>
-            </h1>
-            <div className="ip-hero__meta">
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Platforms</span>
-                <span className="ip-hero__meta-value">Fiverr · Upwork</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Rating</span>
-                <span className="ip-hero__meta-value">5 ⭐ · Top Rated</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Projects Done</span>
-                <span className="ip-hero__meta-value">{totalWorks}+ Delivered</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Availability</span>
-                <span className="ip-hero__meta-value" style={{ color: '#4452FF' }}>● Open for Work</span>
-              </div>
-            </div>
-          </div>
-
-          <p className="ip-hero__sub">
-            Premium freelance development and design services on Fiverr and Upwork — from idea to production. Trusted by clients worldwide with a 5-star rating and Top Rated status.
-          </p>
-        </header>
-
+      <div className="container ip-wrap" style={{ paddingTop: 0 }}>
         {/* Stats */}
         <div className="fl-stats">
           {STATS.map((s, i) => {

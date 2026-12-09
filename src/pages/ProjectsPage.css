@@ -4,6 +4,21 @@
   background-color: #fff;
 }
 
+#projects-hero {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+#projects-hero .py-section {
+  padding-top: 4.5rem !important;
+  padding-bottom: 3.5rem !important;
+}
+
+#projects-hero .aspect-\[32\/9\] {
+  height: 380px;
+  aspect-ratio: auto;
+}
+
 .hero-grid-pattern {
   background-image: radial-gradient(#000 1px, transparent 1px);
   background-size: 32px 32px;

@@ -9,6 +9,7 @@ const PROJECTS = [
     tags: ['Full Stack', 'MERN', 'Healthcare'],
     bg: '#4452FF',
     light: false,
+    path: '/project/prescripto',
     image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=640&q=80&fit=crop',
   },
   {
@@ -17,6 +18,7 @@ const PROJECTS = [
     tags: ['Full Stack', 'MERN', 'Job Portal'],
     bg: '#000000',
     light: false,
+    path: '/project/hirix',
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=640&q=80&fit=crop',
   },
   {
@@ -25,6 +27,7 @@ const PROJECTS = [
     tags: ['Full Stack', 'Next.js', 'Cloud'],
     bg: '#111827',
     light: false,
+    path: '/project/quarix',
     image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=640&q=80&fit=crop',
   },
   {
@@ -54,6 +57,7 @@ const PROJECTS = [
 ];
 
 function ProjectCard({ proj, onHoldStart, onHoldEnd }) {
+  const navigate = useNavigate();
   const [held, setHeld] = useState(false);
   const timerRef = useRef(null);
   const firedRef = useRef(false);
@@ -79,12 +83,15 @@ function ProjectCard({ proj, onHoldStart, onHoldEnd }) {
       firedRef.current = false;
       setHeld(false);
       onHoldEnd();
+      return;
     }
-  }, [held, onHoldEnd]);
+    navigate(proj.path || '/projects');
+  }, [held, onHoldEnd, navigate, proj.path]);
 
   return (
     <div
       className={`project-card group${held ? ' mobile-held' : ''}`}
+      style={{ cursor: 'pointer' }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}

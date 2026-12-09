@@ -1,4 +1,5 @@
 import React from 'react';
+import PageHero from '../components/PageHero';
 import './InfoPage.css';
 
 /* ─── DATA ─── */
@@ -59,7 +60,7 @@ const EDUCATION = [
     degree: 'LKG – 8th Standard (GSEB)',
     institution: 'Shree Lal Bahadur Vidhyalaya',
     location: 'Jamkandorna, Gujarat',
-    period: 'Until 2019',
+    period: '2009 – 2019',
     grade: 'GSEB · Gujarati Medium',
     description: 'Completed foundational schooling from LKG through 8th Standard at Shree Lal Bahadur Vidhyalaya, Jamkandorna — a Gujarati medium institution affiliated with GSEB. Built a strong base in language, mathematics, and moral values.',
     highlights: ['Gujarati Medium', 'GSEB Board', 'Foundational Education', 'Mathematics', 'Languages'],
@@ -74,49 +75,15 @@ export default function Education() {
   return (
     <div className="ip-root">
       <div className="ip-bg-accent" />
+      <PageHero
+        eyebrow="Academic Background"
+        title="Education"
+        description="A structured academic path grounded in Computer Science, enriched by self-driven online certifications and real-world project building."
+        image="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=2400&auto=format&fit=crop"
+        alt="Education"
+      />
 
-      <div className="container ip-wrap">
-        {/* Hero */}
-        <header className="ip-hero">
-          <div className="ip-hero__top">
-            <div className="ip-hero__badge">
-              <span className="ip-hero__badge-dot" />
-              Academic Background
-            </div>
-            <span className="ip-hero__date">2019 – 2026</span>
-          </div>
-
-          <div className="ip-hero__body">
-            <h1 className="ip-hero__title">
-              <span className="ip-hero__line ip-hero__line--1">Learn.</span>
-              <span className="ip-hero__line ip-hero__line--2">Grow.</span>
-              <span className="ip-hero__line ip-hero__line--3">Build.</span>
-            </h1>
-            <div className="ip-hero__meta">
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Institution</span>
-                <span className="ip-hero__meta-value">Silver Oak University</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Degree</span>
-                <span className="ip-hero__meta-value">B.Tech — Computer Engineering</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Status</span>
-                <span className="ip-hero__meta-value" style={{ color: '#4452FF' }}>Ongoing · 2023–Present</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Clubs</span>
-                <span className="ip-hero__meta-value">GDG · IEEE · AWS · Red Hat</span>
-              </div>
-            </div>
-          </div>
-
-          <p className="ip-hero__sub">
-            A structured academic path grounded in Computer Science, enriched by self-driven online certifications and real-world project building.
-          </p>
-        </header>
-
+      <div className="container ip-wrap" style={{ paddingTop: 0 }}>
         {/* Timeline */}
         <section className="ip-section">
           <div className="ip-section__label font-mono">Education Timeline</div>

@@ -6,7 +6,7 @@ const NAV_LINKS = [
   { label: 'Projects', href: '/projects' },
   { label: 'Research', href: '/research' },
   { label: 'Creativity', href: '/design' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 const MORE_LINKS = [
@@ -16,7 +16,6 @@ const MORE_LINKS = [
   { label: 'Freelancing', href: '/freelancing' },
   { label: 'Community', href: '/community' },
   { label: 'Speaking', href: '/speaking' },
-  { label: 'References', href: '/references' },
   { label: 'Gallery', href: '/gallery' },
 ];
 

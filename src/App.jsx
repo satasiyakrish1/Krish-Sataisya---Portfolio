@@ -23,7 +23,6 @@ import Sitemap from './pages/Sitemap';
 import Links from './pages/Links';
 import DocViewer from './pages/DocViewer';
 import Gallery from './pages/Gallery';
-import ContactPage from './pages/ContactPage';
 import TermsOfService from './pages/TermsOfService';
 import CustomCursor from './components/CustomCursor';
 import './App.css';
@@ -31,7 +30,7 @@ import './App.css';
 const BARE_ROUTES = ['/links'];
 const NO_PAD_ROUTES = ['/cv', '/resume'];
 const NO_FOOTER_ROUTES = ['/cv', '/resume'];
-const NO_LG_PAD_ROUTES = ['/achievements', '/education', '/experience', '/freelancing', '/community', '/speaking', '/sitemap', '/gallery', '/contact'];
+const NO_LG_PAD_ROUTES = ['/sitemap'];
 
 const SEO_META = {
   '/': {
@@ -117,10 +116,6 @@ const SEO_META = {
   '/project/blogcms': {
     title: 'Blog CMS Case Study | Dynamic Content Management',
     desc: 'Deep-dive into the custom MERN Blog Content Management System designed and coded by Krish Satasiya.'
-  },
-  '/contact': {
-    title: 'Contact Krish Satasiya | Full Stack MERN Developer',
-    desc: 'Get in touch with Krish Satasiya for freelance projects, job opportunities, or technical collaboration.'
   },
   '/terms': {
     title: 'Terms of Service | Krish Satasiya',
@@ -262,7 +257,6 @@ function AppInner() {
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/links" element={<Links />} />
           <Route path="/about" element={<Home />} />
-          <Route path="/contact" element={<ContactPage />} />
           <Route path="/terms" element={<TermsOfService />} />
           <Route path="/examples" element={<ProjectsPage />} />
           <Route path="/references" element={<ResearchPapers />} />

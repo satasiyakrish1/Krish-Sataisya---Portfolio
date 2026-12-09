@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import PageHero from '../components/PageHero';
 import './Gallery.css';
 import AsciifyImage from '../components/AsciifyImage';
 
@@ -389,24 +390,13 @@ export default function Gallery() {
       <meta itemProp="name" content="Gallery — Krish Satasiya" />
       <meta itemProp="description" content="Photo gallery of Krish Satasiya — events, hackathons, and community moments." />
 
-      {/* Hero */}
-      <div className="gl-hero">
-        <div className="gl-hero__inner">
-          <div className="gl-hero__badge">
-            <span className="gl-hero__badge-dot" />
-            Gallery
-          </div>
-          <h1 className="gl-hero__title">Moments &amp; Milestones</h1>
-          <p className="gl-hero__sub">Snapshots from events, hackathons, community meetups &amp; behind the scenes.</p>
-          <div className="gl-hero__meta">
-            <span className="gl-hero__count">{galleryItems.length} Photos</span>
-            <span className="gl-hero__sep">·</span>
-            <span className="gl-hero__since">2023 – Present</span>
-            <span className="gl-hero__sep">·</span>
-            <span className="gl-hero__hint">Double-click to view full</span>
-          </div>
-        </div>
-      </div>
+      <PageHero
+        eyebrow="Gallery"
+        title="Moments & Milestones"
+        description="Snapshots from events, hackathons, community meetups & behind the scenes."
+        image="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2400&auto=format&fit=crop"
+        alt="Gallery"
+      />
 
       {/* Bento Grid */}
       <div className="gl-grid-wrap" ref={gridContainerRef}>

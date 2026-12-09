@@ -1,7 +1,23 @@
 import React from 'react';
+import PageHero from '../components/PageHero';
 import './InfoPage.css';
 
 const EXPERIENCES = [
+  {
+    role: 'Jr. UI/UX Designer / Engineer',
+    company: 'Wan Buffer Company',
+    website: 'https://wanbuffer.com/',
+    type: 'Full-Time',
+    location: 'On-Site',
+    period: 'Dec 2026 – Present',
+    description: 'Designing user-centric interfaces and engineering responsive frontend experiences on-site at Wan Buffer.',
+    stack: ['UI/UX', 'Figma', 'React', 'Frontend'],
+    achievements: [
+      'Designing intuitive UI/UX workflows and interactive prototypes',
+      'Engineering responsive, production-ready frontend components',
+    ],
+    logo: '/assets/logos/WanBuffer.png',
+  },
   {
     role: 'Tech Event Coordinator',
     company: 'Laracon India',
@@ -37,7 +53,7 @@ const EXPERIENCES = [
     company: 'Ridhivam™',
     type: 'Internship',
     location: 'Remote',
-    period: '2025 – Sep 2025',
+    period: 'July 2025 – Sep 2025',
     description: 'Designed elegant and eye-catching posters and banners for Ridhivam Jewellery as part of an internship, contributing to enhanced brand appeal and promotional outreach.',
     stack: ['Photoshop', 'Illustrator', 'Canva', 'Brand Design'],
     achievements: [
@@ -52,7 +68,7 @@ const EXPERIENCES = [
     company: 'WCOOPEF',
     type: 'Part-Time',
     location: 'Remote',
-    period: '2025',
+    period: 'Jan 2025 – July 2025',
     description: 'Developed engaging visuals and promotional materials to elevate WCOOPEF\'s event branding and outreach.',
     stack: ['Figma', 'Photoshop', 'Event Branding', 'Social Media'],
     achievements: [
@@ -64,70 +80,19 @@ const EXPERIENCES = [
   },
 ];
 
-const SKILLS_HIGHLIGHT = [
-  { label: 'Languages', value: 'JS · TS · Python · C' },
-  { label: 'Frontend', value: 'React · Next.js · Vue' },
-  { label: 'Backend', value: 'Node · Express · MongoDB' },
-  { label: 'Tools', value: 'Git · Docker · AWS · Figma' },
-];
-
 export default function Experience() {
   return (
     <div className="ip-root">
       <div className="ip-bg-accent" />
+      <PageHero
+        eyebrow="Professional Experience"
+        title="Experience"
+        description="Hands-on experience across startups, tech firms, and live events — building production systems, designing brand assets, and coordinating technical operations."
+        image="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2400&auto=format&fit=crop"
+        alt="Experience"
+      />
 
-      <div className="container ip-wrap">
-        {/* Hero */}
-        <header className="ip-hero">
-          <div className="ip-hero__top">
-            <div className="ip-hero__badge">
-              <span className="ip-hero__badge-dot" />
-              Professional Experience
-            </div>
-            <span className="ip-hero__date">2025 – Present</span>
-          </div>
-
-          <div className="ip-hero__body">
-            <h1 className="ip-hero__title">
-              <span className="ip-hero__line ip-hero__line--1">Ship.</span>
-              <span className="ip-hero__line ip-hero__line--2">Scale.</span>
-              <span className="ip-hero__line ip-hero__line--3">Lead.</span>
-            </h1>
-            <div className="ip-hero__meta">
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Current Role</span>
-                <span className="ip-hero__meta-value">Full Stack Developer</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Experience</span>
-                <span className="ip-hero__meta-value">4 Roles</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Stack</span>
-                <span className="ip-hero__meta-value">MERN · Next.js · AWS</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Status</span>
-                <span className="ip-hero__meta-value" style={{ color: '#4452FF' }}>Open to Work</span>
-              </div>
-            </div>
-          </div>
-
-          <p className="ip-hero__sub">
-            Hands-on experience across startups, tech firms, and live events — building production systems, designing brand assets, and coordinating technical operations.
-          </p>
-        </header>
-
-        {/* Quick Skills */}
-        <div className="exp-skills-bar">
-          {SKILLS_HIGHLIGHT.map(s => (
-            <div key={s.label} className="exp-skill-item">
-              <span className="exp-skill-label font-mono">{s.label}</span>
-              <span className="exp-skill-value font-display">{s.value}</span>
-            </div>
-          ))}
-        </div>
-
+      <div className="container ip-wrap" style={{ paddingTop: 0 }}>
         {/* Experience Cards */}
         <section className="ip-section">
           <div className="exp-section-header">
@@ -137,27 +102,39 @@ export default function Experience() {
           <div className="exp-list">
             {EXPERIENCES.map((exp, idx) => (
               <div key={idx} className="exp-card">
-                {/* Logo box */}
-                <div className="exp-card__logo" style={{ overflow: 'hidden', padding: exp.logo ? '4px' : '0' }}>
-                  {exp.logo ? (
-                    <img src={exp.logo} alt={exp.company} style={{ width: '100%', height: '100%', objectFit: 'contain', mixBlendMode: 'multiply' }} />
-                  ) : (
-                    <span className="exp-card__logo-letter font-display">
-                      {exp.company.charAt(0)}
-                    </span>
-                  )}
-                </div>
-
                 <div className="exp-card__left">
-                  <span className="exp-card__type font-mono">{exp.type}</span>
-                  <span className="exp-card__period font-mono">{exp.period}</span>
-                  <span className="exp-card__loc font-mono">{exp.location}</span>
+                  <div className="exp-card__logo" style={{ overflow: 'hidden', padding: exp.logo ? '8px' : '0' }}>
+                    {exp.logo ? (
+                      <img src={exp.logo} alt={exp.company} style={{ width: '100%', height: '100%', objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                    ) : (
+                      <span className="exp-card__logo-letter font-display">
+                        {exp.company.charAt(0)}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="exp-card__meta">
+                    <span className="exp-card__type font-mono">{exp.type}</span>
+                    <span className="exp-card__period font-mono">{exp.period}</span>
+                    <span className="exp-card__loc font-mono">{exp.location}</span>
+                  </div>
                 </div>
 
                 <div className="exp-card__right">
                   <div className="exp-card__header">
                     <h2 className="exp-card__role font-display">{exp.role}</h2>
-                    <span className="exp-card__company font-display">{exp.company}</span>
+                    {exp.website ? (
+                      <a
+                        href={exp.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="exp-card__company font-display hover:underline"
+                      >
+                        @{exp.company} ↗
+                      </a>
+                    ) : (
+                      <span className="exp-card__company font-display">@{exp.company}</span>
+                    )}
                   </div>
                   <p className="exp-card__desc">{exp.description}</p>
                   <ul className="exp-achievements">
@@ -176,17 +153,6 @@ export default function Experience() {
                 </div>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="ip-cta">
-          <div className="ip-cta__inner">
-            <span className="ip-cta__label font-mono">Open to Opportunities</span>
-            <h2 className="ip-cta__title font-display">Let's Build Something Great Together.</h2>
-            <a href="mailto:krishsatasiya44@gmail.com" className="ip-cta__btn font-mono">
-              Get In Touch →
-            </a>
           </div>
         </section>
       </div>

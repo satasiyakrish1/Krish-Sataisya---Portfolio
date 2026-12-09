@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EVENT_GROUPS, TOTAL_EVENTS } from '../data/eventsData';
+import PageHero from '../components/PageHero';
 import './InfoPage.css';
 import './Community.css';
 
@@ -238,49 +239,15 @@ export default function Community() {
   return (
     <div className="ip-root">
       <div className="ip-bg-accent" />
+      <PageHero
+        eyebrow="Community Contributions"
+        title="Community"
+        description={`Actively contributing across ${new Set(EVENT_GROUPS.map(g => g.org)).size}+ developer communities, open-source programs, and tech events — from Google Developer Groups to Laracon India.`}
+        image="https://images.unsplash.com/photo-1515187029135-18ee286d815b?q=80&w=2400&auto=format&fit=crop"
+        alt="Community"
+      />
 
-      <div className="container ip-wrap">
-        {/* Hero */}
-        <header className="ip-hero">
-          <div className="ip-hero__top">
-            <div className="ip-hero__badge">
-              <span className="ip-hero__badge-dot" />
-              Community Contributions
-            </div>
-            <span className="ip-hero__date">2023 – Present</span>
-          </div>
-
-          <div className="ip-hero__body">
-            <h1 className="ip-hero__title">
-              <span className="ip-hero__line ip-hero__line--1">Meet.</span>
-              <span className="ip-hero__line ip-hero__line--2">Share.</span>
-              <span className="ip-hero__line ip-hero__line--3">Grow.</span>
-            </h1>
-            <div className="ip-hero__meta">
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Communities</span>
-                <span className="ip-hero__meta-value">{new Set(EVENT_GROUPS.map(g => g.org)).size}+ Active</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Contributions</span>
-                <span className="ip-hero__meta-value">{EVENTS.length} Roles · {TOTAL_EVENTS} Events</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Since</span>
-                <span className="ip-hero__meta-value">Jul 2023</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Status</span>
-                <span className="ip-hero__meta-value" style={{ color: '#4452FF' }}>● Actively Contributing</span>
-              </div>
-            </div>
-          </div>
-
-          <p className="ip-hero__sub">
-            Actively contributing across {new Set(EVENT_GROUPS.map(g => g.org)).size}+ developer communities, open-source programs, and tech events — from Google Developer Groups to Laracon India.
-          </p>
-        </header>
-
+      <div className="container ip-wrap" style={{ paddingTop: 0 }}>
         {/* ── All Contributions List with Logos ── */}
         <section className="ip-section">
           <div className="cm-events-header">

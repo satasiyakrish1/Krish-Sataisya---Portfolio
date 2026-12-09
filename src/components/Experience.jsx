@@ -3,6 +3,14 @@ import './Experience.css';
 
 const EXPERIENCE = [
   {
+    role: 'Jr. UI/UX Designer / Engineer',
+    company: 'WAN BUFFER COMPANY',
+    website: 'https://wanbuffer.com/',
+    period: 'Dec 2026 - Present',
+    desc: 'Designing user-centric interfaces and engineering responsive frontend experiences (On-Site).',
+    tags: ['UI/UX', 'Figma', 'React', 'On-Site'],
+  },
+  {
     role: 'Technical Development / UI/UX',
     company: 'FREELANCER',
     period: 'Jan 2024 - Present',
@@ -61,7 +69,18 @@ export default function Experience() {
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
                     <div>
                       <h3 className="font-display text-xl font-bold uppercase">{exp.role}</h3>
-                      <p className="font-mono text-primary-500 font-bold uppercase text-sm mt-1">{exp.company}</p>
+                      {exp.website ? (
+                        <a
+                          href={exp.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-display text-primary-500 font-bold uppercase text-xl mt-1 inline-block hover:underline"
+                        >
+                          @{exp.company} ↗
+                        </a>
+                      ) : (
+                        <p className="font-display text-primary-500 font-bold uppercase text-xl mt-1">@{exp.company}</p>
+                      )}
                     </div>
                     <span className="font-mono text-xs font-bold bg-black text-white px-3 py-1 uppercase self-start md:self-center">
                       {exp.period}

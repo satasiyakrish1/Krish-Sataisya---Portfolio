@@ -51,11 +51,7 @@ export default function ProjectBlogCMS() {
     <div className="pc bg-white min-h-screen">
       <div style={{ height: '1rem' }} />
 
-      <div className="pc-breadcrumb-bar">
-        <a href="/projects">Work</a>
-        <span className="pc-breadcrumb-sep">/</span>
-        <span>Blog CMS</span>
-      </div>
+
 
       <section className="pc-hero">
         <div className="pc-hero__inner">

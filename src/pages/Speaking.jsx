@@ -1,50 +1,21 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import PageHero from '../components/PageHero';
 import './InfoPage.css';
 
 export default function Speaking() {
   return (
     <div className="ip-root">
       <div className="ip-bg-accent" />
+      <PageHero
+        eyebrow="Speaking & Keynotes"
+        title="Speaking"
+        description="Passion for breaking down complex technologies, mentoring student communities, and leading technical discussions at events, universities, and developer meetups."
+        image="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?q=80&w=2400&auto=format&fit=crop"
+        alt="Speaking"
+      />
 
-      <div className="container ip-wrap">
-        {/* Hero */}
-        <header className="ip-hero">
-          <div className="ip-hero__top">
-            <div className="ip-hero__badge">
-              <span className="ip-hero__badge-dot" />
-              Speaking & Keynotes
-            </div>
-            <span className="ip-hero__date">Open for Bookings</span>
-          </div>
-
-          <div className="ip-hero__body">
-            <h1 className="ip-hero__title">
-              <span className="ip-hero__line ip-hero__line--1">Speak.</span>
-              <span className="ip-hero__line ip-hero__line--2">Inspire.</span>
-              <span className="ip-hero__line ip-hero__line--3">Share.</span>
-            </h1>
-            <div className="ip-hero__meta">
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Topics</span>
-                <span className="ip-hero__meta-value">MERN · UI/UX · Cloud · AI</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Formats</span>
-                <span className="ip-hero__meta-value">Workshops · Panels · Keynotes</span>
-              </div>
-              <div className="ip-hero__meta-item">
-                <span className="ip-hero__meta-label">Availability</span>
-                <span className="ip-hero__meta-value" style={{ color: '#4452FF' }}>● Open for Invitations</span>
-              </div>
-            </div>
-          </div>
-
-          <p className="ip-hero__sub">
-            Passion for breaking down complex technologies, mentoring student communities, and leading technical discussions at events, universities, and developer meetups.
-          </p>
-        </header>
-
+      <div className="container ip-wrap" style={{ paddingTop: 0 }}>
         {/* Booking / Speaking Details Section */}
         <section className="ip-section">
           <div className="ip-section__label font-mono">Speaking Details</div>

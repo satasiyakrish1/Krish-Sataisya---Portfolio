@@ -146,7 +146,7 @@ export default function ProjectPrescripto() {
               </div>
               <div className="pc-meta-block" style={{ marginTop: 'auto', paddingTop: '0.5rem' }}>
                 <a
-                  href="https://prescripto.live"
+                  href="https://krishsatasiya-prescriptosystem.onrender.com/"
                   target="_blank" rel="noopener noreferrer"
                   className="pc-hero__cta"
                   onMouseEnter={e => { e.currentTarget.style.background = '#4452FF'; e.currentTarget.style.borderColor = '#4452FF'; }}
@@ -406,7 +406,7 @@ export default function ProjectPrescripto() {
               5 dedicated portals, 10+ third-party integrations, dual payment gateways, and
               a cloud infrastructure designed for 99.9% uptime — all built as a solo full-stack project.
             </p>
-            <a href="https://prescripto.live" target="_blank" rel="noopener noreferrer" className="pc-results__link">
+            <a href="https://krishsatasiya-prescriptosystem.onrender.com/" target="_blank" rel="noopener noreferrer" className="pc-results__link">
               View Live Platform ↗
             </a>
           </div>

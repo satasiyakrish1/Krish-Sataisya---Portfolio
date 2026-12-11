@@ -239,7 +239,7 @@ const ALL_PROJECTS = [
     category: 'API Services',
     tags: ['Node.js', 'Express'],
     bg: '#4f46e5', light: false, year: '2024',
-    link: 'https://krishsatasiya-prescripto.onrender.com/', external: true,
+    link: 'https://krishsatasiya-prescriptosystem.onrender.com/', external: true,
     image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80&fit=crop',
   },
   {

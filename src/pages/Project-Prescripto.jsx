@@ -152,7 +152,7 @@ export default function ProjectPrescripto() {
                   onMouseEnter={e => { e.currentTarget.style.background = '#4452FF'; e.currentTarget.style.borderColor = '#4452FF'; }}
                   onMouseLeave={e => { e.currentTarget.style.background = '#000'; e.currentTarget.style.borderColor = '#000'; }}
                 >
-                  Visit Live ↗
+                  Visit Live
                 </a>
                 <a
                   href="https://github.com"
@@ -407,7 +407,7 @@ export default function ProjectPrescripto() {
               a cloud infrastructure designed for 99.9% uptime — all built as a solo full-stack project.
             </p>
             <a href="https://krishsatasiya-prescriptosystem.onrender.com/" target="_blank" rel="noopener noreferrer" className="pc-results__link">
-              View Live Platform ↗
+              View Live Platform
             </a>
           </div>
           <div className="pc-results__right">

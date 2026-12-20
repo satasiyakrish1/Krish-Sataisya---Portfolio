@@ -39,6 +39,9 @@ const SECTIONS = [
       { name: 'Credly',              url: 'https://www.credly.com/users/satasiyakrish1',                icon: 'https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/credly.svg', bg: '#fff3e0' },
       { name: 'Google Cloud Skills', url: 'https://www.skills.google/public_profiles/68b2c888-f20d-47ec-ac22-37221514a350', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/googlecloud.svg', bg: '#e3f2fd' },
       { name: 'Figma',               url: 'https://www.figma.com/@satasiyakrish1',                                          icon: 'https://www.vectorlogo.zone/logos/figma/figma-icon.svg', bg: '#fce4ec' },
+      { name: 'LottieFiles',         url: 'https://lottiefiles.com/satasiyakrish1',                                          icon: 'https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/lottiefiles.svg', bg: '#e0f7fa' },
+      { name: 'SketchUp 3D Warehouse', url: 'https://3dwarehouse.sketchup.com/by/satasiyakrish1',                            icon: 'https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/sketchup.svg', bg: '#e3f2fd' },
+      { name: '3D Warehouse Profile',  url: 'https://3dwarehouse.sketchup.com/user/ce63cff4-3a85-4be7-ab57-b77c4f1f7d9f/Satasiya-krish', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/sketchup.svg', bg: '#e3f2fd' },
     ],
   },
   {
@@ -454,7 +457,7 @@ export default function Links() {
                     <img src={link.icon} alt={link.name} onError={e => e.target.style.display = 'none'} />
                   </div>
                   <span className="lt-link__name">{link.name}</span>
-                  <span className="lt-link__arrow">↗</span>
+                  <span className="lt-link__arrow"></span>
                 </a>
               ))}
             </div>

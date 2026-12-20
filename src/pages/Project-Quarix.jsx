@@ -112,7 +112,7 @@ export default function ProjectQuarix() {
                 <a href="https://krishsatasiya-storages.vercel.app/" target="_blank" rel="noopener noreferrer" className="pc-hero__cta"
                   onMouseEnter={e => { e.currentTarget.style.background = '#111827'; e.currentTarget.style.borderColor = '#111827'; }}
                   onMouseLeave={e => { e.currentTarget.style.background = '#000'; e.currentTarget.style.borderColor = '#000'; }}
-                >Visit Live ↗</a>
+                >Visit Live</a>
                 <a href="https://github.com/satasiyakrish1/Google-Drive-Clone" target="_blank" rel="noopener noreferrer" className="pc-hero__cta-ghost"
                   onMouseEnter={e => { e.currentTarget.style.background = '#000'; e.currentTarget.style.color = '#fff'; }}
                   onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#000'; }}
@@ -287,7 +287,7 @@ export default function ProjectQuarix() {
             <span className="pc-eyebrow" style={{ color: 'rgba(255,255,255,0.5)' }}>08 / Results</span>
             <h2 className="pc-results__heading">Modern.<br />Fast.<br />Reliable.</h2>
             <p className="pc-results__text">StoreIt delivers a premium file management experience with OTP auth, real-time search, and dynamic dashboards — built solo as a showcase of modern Next.js 15 and Appwrite capabilities.</p>
-            <a href="https://krishsatasiya-storages.vercel.app/" target="_blank" rel="noopener noreferrer" className="pc-results__link">View Live Platform ↗</a>
+            <a href="https://krishsatasiya-storages.vercel.app/" target="_blank" rel="noopener noreferrer" className="pc-results__link">View Live Platform</a>
           </div>
           <div className="pc-results__right">
             <div className="pc-results__metrics">

@@ -17,6 +17,7 @@ const MORE_LINKS = [
   { label: 'Community', href: '/community' },
   { label: 'Speaking', href: '/speaking' },
   { label: 'Gallery', href: '/gallery' },
+  { label: 'Links', href: '/links' },
 ];
 
 export default function Navbar() {

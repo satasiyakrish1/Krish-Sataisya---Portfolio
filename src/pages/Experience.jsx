@@ -4,7 +4,7 @@ import './InfoPage.css';
 
 const EXPERIENCES = [
   {
-    role: 'Jr. UI/UX Designer / Engineer',
+    role: 'Jr. UI/UX - Product Designer & Engineer',
     company: 'Wan Buffer Company',
     website: 'https://wanbuffer.com/',
     type: 'Full-Time',
@@ -130,7 +130,7 @@ export default function Experience() {
                         rel="noopener noreferrer"
                         className="exp-card__company font-display hover:underline"
                       >
-                        @{exp.company} ↗
+                        @{exp.company}
                       </a>
                     ) : (
                       <span className="exp-card__company font-display">@{exp.company}</span>

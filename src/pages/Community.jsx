@@ -285,7 +285,7 @@ export default function Community() {
                           onMouseEnter={(e) => e.currentTarget.style.color = '#4452FF'}
                           onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
                         >
-                          {ev.name} <span style={{ fontSize: '0.8em', color: '#a3a3a3' }}>↗</span>
+                          {ev.name}
                         </a>
                       </h3>
                       <div className="cm-event-row__meta font-mono">

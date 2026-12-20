@@ -314,7 +314,7 @@ export default function ProjectsPage() {
                   <div className="project-card__body">
                     <div className="project-card__top">
                       <h2 className="project-card__title">{proj.title}</h2>
-                      <span className="project-card__arrow">{proj.link === '#' ? '–' : proj.external ? '↗' : '→'}</span>
+                      <span className="project-card__arrow">{proj.link === '#' ? '–' : '→'}</span>
                     </div>
                     <p className="project-card__desc">{proj.desc}</p>
                     <div className="project-card__footer">

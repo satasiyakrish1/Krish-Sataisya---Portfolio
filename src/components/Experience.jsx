@@ -3,7 +3,7 @@ import './Experience.css';
 
 const EXPERIENCE = [
   {
-    role: 'Jr. UI/UX Designer / Engineer',
+    role: 'Jr. UI/UX - Product Designer & Engineer',
     company: 'WAN BUFFER COMPANY',
     website: 'https://wanbuffer.com/',
     period: 'Dec 2026 - Present',
@@ -76,7 +76,7 @@ export default function Experience() {
                           rel="noopener noreferrer"
                           className="font-display text-primary-500 font-bold uppercase text-xl mt-1 inline-block hover:underline"
                         >
-                          @{exp.company} ↗
+                          @{exp.company}
                         </a>
                       ) : (
                         <p className="font-display text-primary-500 font-bold uppercase text-xl mt-1">@{exp.company}</p>
